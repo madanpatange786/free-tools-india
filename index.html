@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Tools India — Age, EMI, GST, SIP Calculator | मुफ्त ऑनलाइन टूल्स</title>
+<meta name="description" content="Free online calculators for India: Age Calculator (उम्र कैलकुलेटर), EMI Calculator, GST Calculator, SIP Calculator, Percentage Calculator, Days Between Dates, Word Counter. Fast, free, no sign-up.">
+<meta name="keywords" content="age calculator, umar calculator, emi calculator, gst calculator, sip calculator, percentage calculator, days between dates, word counter, free online tools india">
+<meta property="og:title" content="Free Online Tools India — Age, EMI, GST, SIP Calculator">
+<meta property="og:description" content="मुफ्त ऑनलाइन कैलकुलेटर: उम्र, EMI, GST, SIP, प्रतिशत — बिना sign-up, मोबाइल पर तेज़।">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f4f6fb;color:#1a1a2e;line-height:1.5}
+header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;padding:28px 16px;text-align:center}
+header h1{font-size:1.7rem}header p{opacity:.92;margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px;background:#fff;position:sticky;top:0;box-shadow:0 2px 8px rgba(0,0,0,.08);z-index:5}
+nav a{text-decoration:none;color:#4f46e5;font-weight:600;font-size:.9rem;padding:6px 12px;border:1.5px solid #c7d2fe;border-radius:999px}
+nav a:hover{background:#eef2ff}
+main{max-width:760px;margin:0 auto;padding:16px 12px 40px}
+.ad{background:#fff;border:2px dashed #cbd5e1;border-radius:12px;color:#94a3b8;text-align:center;padding:22px 10px;margin:16px 0;font-size:.85rem}
+section.tool{background:#fff;border-radius:16px;padding:22px 18px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+section.tool h2{font-size:1.25rem;margin-bottom:4px}
+section.tool .sub{color:#64748b;font-size:.92rem;margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:1rem;background:#fbfdff}
+button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:12px;background:#4f46e5;color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer}
+button:active{transform:scale(.99)}
+.result{margin-top:16px;background:#eef2ff;border-radius:12px;padding:16px;font-size:1.05rem;display:none}
+.result b{color:#3730a3}
+footer{background:#1e1b4b;color:#c7d2fe;text-align:center;padding:26px 16px;font-size:.9rem}
+footer a{color:#fff}
+.page{display:none;background:#fff;border-radius:16px;padding:22px 18px;margin:18px 0}
+.page h2{margin-bottom:10px}.page p{margin-bottom:10px;color:#334155}
+</style>
+</head>
+<body>
+<header>
+<h1>🛠️ Free Online Tools India</h1>
+<p>मुफ्त ऑनलाइन कैलकुलेटर — Age, EMI, GST, SIP, Percentage • No sign-up • मोबाइल पर तेज़</p>
+</header>
+<nav>
+<a href="#age">Age / उम्र</a><a href="#emi">EMI</a><a href="#gst">GST</a><a href="#sip">SIP</a>
+<a href="#percent">Percentage</a><a href="#days">Days / दिन</a><a href="#words">Word Counter</a>
+</nav>
+<main>
+<div class="ad">Advertisement (AdSense slot — approval ke baad yahan ad aayega)</div>
+
+<section class="tool" id="age">
+<h2>🎂 Age Calculator — उम्र कैलकुलेटर</h2>
+<p class="sub">Apni date of birth daalo, exact umar saal-mahine-din me jaano. Sarkari form ke liye perfect.</p>
+<label>Date of Birth (जन्म तिथि)</label><input type="date" id="dob">
+<button onclick="calcAge()">Umar Nikalo / Calculate Age</button>
+<div class="result" id="ageRes"></div>
+</section>
+
+<section class="tool" id="emi">
+<h2>🏦 EMI Calculator — लोन EMI कैलकुलेटर</h2>
+<p class="sub">Home loan, car loan, personal loan ki monthly EMI aur total byaaj jaano.</p>
+<label>Loan Amount (₹)</label><input type="number" id="emiP" placeholder="500000" inputmode="numeric">
+<label>Interest Rate (% per year)</label><input type="number" id="emiR" placeholder="9" step="0.1" inputmode="decimal">
+<label>Time (years / साल)</label><input type="number" id="emiY" placeholder="5" step="0.5" inputmode="decimal">
+<button onclick="calcEMI()">EMI Nikalo</button>
+<div class="result" id="emiRes"></div>
+</section>
+
+<div class="ad">Advertisement</div>
+
+<section class="tool" id="gst">
+<h2>🧾 GST Calculator</h2>
+<p class="sub">Amount par GST jodo ya GST hata kar asli keemat nikalo — 5%, 12%, 18%, 28%.</p>
+<label>Amount (₹)</label><input type="number" id="gstA" placeholder="1000" inputmode="numeric">
+<label>GST Rate</label>
+<select id="gstR"><option>5</option><option>12</option><option selected>18</option><option>28</option></select>
+<label>Mode</label>
+<select id="gstM"><option value="add">GST jodo (Add GST)</option><option value="remove">GST hatao (Remove GST)</option></select>
+<button onclick="calcGST()">GST Nikalo</button>
+<div class="result" id="gstRes"></div>
+</section>
+
+<section class="tool" id="sip">
+<h2>📈 SIP Calculator — Mutual Fund</h2>
+<p class="sub">Har mahine SIP karne se kitna paisa banega? Expected return ke saath hisaab.</p>
+<label>Monthly SIP (₹)</label><input type="number" id="sipM" placeholder="5000" inputmode="numeric">
+<label>Expected Return (% per year)</label><input type="number" id="sipR" placeholder="12" step="0.5" inputmode="decimal">
+<label>Time (years / साल)</label><input type="number" id="sipY" placeholder="10" inputmode="numeric">
+<button onclick="calcSIP()">SIP Nikalo</button>
+<div class="result" id="sipRes"></div>
+</section>
+
+<div class="ad">Advertisement</div>
+
+<section class="tool" id="percent">
+<h2>% Percentage Calculator — प्रतिशत</h2>
+<p class="sub">Exam marks ka percentage, discount, ya koi bhi percent turant nikalo.</p>
+<label>Value 1 (marks mile / part)</label><input type="number" id="pcA" placeholder="450" inputmode="decimal">
+<label>Value 2 (total marks / whole)</label><input type="number" id="pcB" placeholder="500" inputmode="decimal">
+<button onclick="calcPercent()">Percentage Nikalo</button>
+<div class="result" id="pcRes"></div>
+</section>
+
+<section class="tool" id="days">
+<h2>📅 Days Between Dates — दो तारीखों के बीच दिन</h2>
+<p class="sub">Do date ke beech kitne din, hafte aur mahine hain — turant jaano.</p>
+<label>Pehli Date</label><input type="date" id="d1">
+<label>Dusri Date</label><input type="date" id="d2">
+<button onclick="calcDays()">Din Nikalo</button>
+<div class="result" id="daysRes"></div>
+</section>
+
+<section class="tool" id="words">
+<h2>✍️ Word Counter — शब्द गिनो (Hindi + English)</h2>
+<p class="sub">Text paste karo — shabd, akshar aur line turant gin lo. Hindi typing ke liye bhi kaam karta hai.</p>
+<label>Apna text yahan likho / paste karo</label>
+<textarea id="wcT" rows="6" placeholder="Yahan likho..."></textarea>
+<button onclick="calcWords()">Gino / Count</button>
+<div class="result" id="wcRes"></div>
+</section>
+
+<div class="ad">Advertisement</div>
+
+<div class="page" id="about">
+<h2>About / हमारे बारे में</h2>
+<p>Free Online Tools India ek muft website hai jahan aap bina sign-up ke roz ke kaam ke calculator use kar sakte hain — umar, EMI, GST, SIP, percentage aur bhi. Saare hisaab aapke phone/browser me hi hote hain, koi data server par nahi jata.</p>
+</div>
+<div class="page" id="privacy">
+<h2>Privacy Policy</h2>
+<p>Hum aapka koi personal data collect nahi karte. Calculator me daali gayi jaankari sirf aapke browser me rehti hai. Website par aage chal kar Google AdSense ke ads aa sakte hain, jo cookies ka istemal kar sakte hain. Sawal ho to sampark karein.</p>
+</div>
+</main>
+<footer>
+<p>Free Online Tools India • मुफ्त टूल्स, सबके लिए</p>
+<p style="margin-top:8px"><a href="#about" onclick="showPage('about');return false">About</a> • <a href="#privacy" onclick="showPage('privacy');return false">Privacy Policy</a></p>
+</footer>
+<script>
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function show(id,html){const e=document.getElementById(id);e.innerHTML=html;e.style.display='block';}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.style.display='none');const e=document.getElementById(id);e.style.display='block';e.scrollIntoView({behavior:'smooth'});}
+function calcAge(){const v=document.getElementById('dob').value;if(!v)return show('ageRes','Pehle date of birth daalo 🙏');
+const d=new Date(v),n=new Date();let y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();
+if(dd<0){m--;dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate();}if(m<0){y--;m+=12;}
+const total=Math.floor((n-d)/86400000);
+show('ageRes',`Aapki umar: <b>${y} saal, ${m} mahine, ${dd} din</b><br>Kul din: <b>${total.toLocaleString('en-IN')}</b>`);}
+function calcEMI(){const P=+emiP.value,r=+emiR.value/1200,n=+emiY.value*12;if(!P||!r||!n)return show('emiRes','Saari value daalo 🙏');
+const e=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+show('emiRes',`Monthly EMI: <b>${fmt(e)}</b><br>Total byaaj: <b>${fmt(e*n-P)}</b><br>Kul bhugtan: <b>${fmt(e*n)}</b>`);}
+function calcGST(){const A=+gstA.value,r=+gstR.value;if(!A)return show('gstRes','Amount daalo 🙏');
+if(gstM.value==='add'){const g=A*r/100;show('gstRes',`GST (${r}%): <b>${fmt(g)}</b><br>Kul keemat: <b>${fmt(A+g)}</b>`);}
+else{const base=A/(1+r/100);show('gstRes',`Asli keemat (bina GST): <b>${fmt(base)}</b><br>GST hissa: <b>${fmt(A-base)}</b>`);}}
+function calcSIP(){const m=+sipM.value,r=+sipR.value/1200,n=+sipY.value*12;if(!m||!r||!n)return show('sipRes','Saari value daalo 🙏');
+const fv=m*((Math.pow(1+r,n)-1)/r)*(1+r);
+show('sipRes',`Kul jama: <b>${fmt(m*n)}</b><br>Anumaanit munafa: <b>${fmt(fv-m*n)}</b><br>Kul rakam: <b>${fmt(fv)}</b><br><small>Note: return ki guarantee nahi, bazaar jokhim ke adheen.</small>`);}
+function calcPercent(){const a=+pcA.value,b=+pcB.value;if(!b)return show('pcRes','Total value daalo 🙏');
+show('pcRes',`<b>${a}</b> ka <b>${b}</b> me percentage: <b>${(a/b*100).toFixed(2)}%</b>`);}
+function calcDays(){if(!d1.value||!d2.value)return show('daysRes','Dono date daalo 🙏');
+const diff=Math.abs(Math.round((new Date(d2.value)-new Date(d1.value))/86400000));
+show('daysRes',`Kul din: <b>${diff.toLocaleString('en-IN')}</b><br>Hafte: <b>${(diff/7).toFixed(1)}</b> • Mahine (approx): <b>${(diff/30.44).toFixed(1)}</b> • Saal: <b>${(diff/365.25).toFixed(2)}</b>`);}
+function calcWords(){const t=wcT.value.trim();const w=t?t.split(/\s+/).length:0;
+show('wcRes',`Shabd (words): <b>${w}</b><br>Akshar (characters): <b>${wcT.value.length}</b><br>Line: <b>${wcT.value?wcT.value.split('\n').length:0}</b>`);}
+</script>
+</body>
+</html>
